@@ -1,0 +1,47 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="secondary">
+      <ion-button routerLink="/users/home">
+        <ion-icon slot="icon-only" name="home-outline"></ion-icon>
+      </ion-button>
+      <ion-button routerLink="/users/form">
+        <ion-icon slot="icon-only" name="add-circle-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-buttons slot="primary">
+      <ion-button>
+        <ion-icon slot="icon-only" ios="ellipsis-horizontal" md="ellipsis-vertical"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Lista de usuarios</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-list>
+    @for (usuario of usuarios; track usuario.id) {
+    <ion-item>
+      <ion-avatar>
+        <img src="../../../assets/icon/imgusuario.jpg" />
+      </ion-avatar>
+      <ion-label class="ml-3">
+        <h2>{{ usuario.nombre }}</h2>
+        <p>{{ usuario.correo }}</p>
+        <p>{{ usuario.edad }}</p>
+        <p>{{ usuario.fechaNacimiento }}</p>
+        <p>{{ usuario.activo }}</p>
+      </ion-label>
+      <ion-button slot="end" expand="block" fill="clear" shape="round">
+        <ion-icon slot="start" name="pencil"></ion-icon>
+      </ion-button>
+      <ion-button slot="end" expand="block" fill="clear" shape="round">
+        <ion-icon slot="start" name="trash"></ion-icon>
+      </ion-button>
+    </ion-item>
+    } @empty {
+    <p>
+      No hay usuarios. Crea uno para mostrar en la lista.
+    </p>
+    }
+  </ion-list>
+</ion-content>

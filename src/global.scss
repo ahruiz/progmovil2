@@ -35,3 +35,55 @@
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import "@ionic/angular/css/palettes/dark.system.css";
+
+/* Centra todo lo que hay dentro del div, en horizontal y en vertical */
+.ion-center {
+    display: flex;
+    flex-direction: column;
+    /* los elementos van uno debajo del otro */
+    justify-content: center;
+    /* centrado vertical */
+    align-items: center;
+    /* centrado horizontal */
+    height: 100vh;
+    /* ocupa todo el alto de la pantalla */
+}
+
+/* Centra el texto y la imagen dentro de la tarjeta */
+.ion-center ion-card {
+    text-align: center;
+    padding: 16px;
+}
+
+/* Hace que el texto ocupe su propia línea */
+.ion-cent {
+    display: block;
+    margin-top: 8px;
+}
+
+.mt-1 {
+    margin-top: 10px;
+}
+
+.mt-2 {
+    margin-top: 15px;
+}
+
+.mt-3 {
+    margin-top: 20px;
+}
+
+.mr-3 {
+    margin-right: 20px;
+}
+
+.ml-3 {
+    margin-left: 20px;
+}
+
+.enmarcarchkbox {
+    --border-width: 1px;
+    --border-style: solid;
+    --border-color: #8c8c8c;
+    --border-radius: 8px;
+}

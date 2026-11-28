@@ -1,0 +1,43 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Lista de usuarios</ion-title>
+    <ion-buttons slot="secondary">
+      <ion-button routerLink="/users/list">
+        <ion-icon slot="icon-only" name="people"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-card class="ion-center">
+    <ion-card-header>
+      <ion-card-title>Crear usuario</ion-card-title>
+    </ion-card-header>
+    <form [formGroup]="formulario" (ngSubmit)="guardar()">
+      <ion-input label="Nombre (texto)" fill="solid" labelPlacement="stacked" type="text" formControlName="nombre"
+        required></ion-input>
+      <ion-input class="mt-1" label="Correo (texto)" fill="solid" labelPlacement="stacked" type="email"
+        formControlName="correo" required></ion-input>
+      <ion-input class="mt-1" label="Edad (texto)" fill="solid" labelPlacement="stacked" type="number"
+        formControlName="edad" min="0" step="1" required></ion-input>
+      <ion-input class="mt-1" label="Fecha nacimiento (edad)" fill="solid" labelPlacement="stacked" type="date"
+        formControlName="fechaNacimiento" required></ion-input>
+      <ion-item labelplacement="none" class="enmarcarchkbox ion-margin-top">
+        <ion-checkbox formControlName="activo" label="Usuario Activo" label-placement="end">Usuario
+          Activo</ion-checkbox>
+      </ion-item>
+      <div>
+        <ion-button class="mt-3" type="submit" shape="round">
+          Guardar datos
+        </ion-button>
+      </div>
+    </form>
+    <div>
+      <ion-button color="secondary" routerLink="/users/list" class="mt-3" shape="round">
+        Regresar al listado
+      </ion-button>
+    </div>
+  </ion-card>
+
+</ion-content>
