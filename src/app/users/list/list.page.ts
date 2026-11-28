@@ -12,7 +12,6 @@ export class ListPage {
 
   private readonly cdr = inject(ChangeDetectorRef); //se injecta para detectar cambios
 
-
   usuarios: UsuarioGuardado[] = []
 
   constructor() {
