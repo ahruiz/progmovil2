@@ -1,5 +1,6 @@
 import { ChangeDetectorRef, Component, inject, OnInit } from '@angular/core';
 import { UsuariosService, type UsuarioGuardado } from '../usuarios.service';
+import { AlertController } from '@ionic/angular/lazy';
 
 @Component({
   selector: 'app-list',
@@ -9,8 +10,8 @@ import { UsuariosService, type UsuarioGuardado } from '../usuarios.service';
 })
 export class ListPage {
   private readonly usuariosService = inject(UsuariosService);
-
-  private readonly cdr = inject(ChangeDetectorRef); //se injecta para detectar cambios
+  private readonly changeDetector = inject(ChangeDetectorRef); //se injecta para detectar cambios
+  private readonly alertController = inject(AlertController);
 
   usuarios: UsuarioGuardado[] = []
 
@@ -25,11 +26,34 @@ export class ListPage {
   async cargarUsuarios(): Promise<void> {
     try {
       this.usuarios = await this.usuariosService.obtenerUsuarios();
-      this.cdr.markForCheck();   // se verifican cambios cada vez que se solicita la lista
+      this.changeDetector.markForCheck();   // se verifican cambios cada vez que se solicita la lista
     } catch (error) {
       console.error("Error al obtener usuarios.", error);
     }
   }
 
+  async delete(usuario: UsuarioGuardado): Promise<void> {
+    try {
+      const alert = await this.alertController.create({
+        header: 'Eliminar usuario',
+        message: '¿Deseas eliminar este usuario? Esta accion es irreversible.',
+        buttons: [
+          { text: 'Cancelar', role: 'cancel' },
+          { text: 'Eliminar', role: 'destructive' }
+        ]
+      });
 
+      await alert.present();
+      const { role } = await alert.onDidDismiss();
+      if (role == 'destructive') {
+        console.log('Has seleccionado la opcion eliminar al usuario: ', usuario.nombre)
+        await this.usuariosService.eliminarUsuario(usuario.id)
+        this.usuarios = this.usuarios.filter(registro => registro.id != usuario.id);
+      }
+    } catch (error) {
+      console.error('Error al eliminar el usuario.', error)
+    } finally {
+      this.changeDetector.markForCheck();
+    }
+  }
 }

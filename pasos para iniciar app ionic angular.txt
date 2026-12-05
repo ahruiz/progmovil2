@@ -1,0 +1,48 @@
+# 1. Instalar el CLI de Ionic (si aún no lo tienes)
+npm install -g @ionic/cli (es global, no ejecutar si ya lo instalaste antes)
+
+# 2. Crear el proyecto en Angular sin configurar plataformas nativas
+ionic start miApp blank --type=angular
+	seleccionamos "ng model" y esperamos
+	selleccionamos "n" a crear cuenta
+	
+# 3. Entrar al proyecto y abrir VS Code
+cd miApp
+code .
+	********* antes de ejecutar el servidor
+	cambiamos en package.json: dentro de la 
+	seccion "sripts" agregamos el renglon dev:
+			"dev": "ionic serve -p 8101",
+			para que no se crucen los datos
+																																																																																			
+
+# 4. Levantar el servidor local para ver tu app en el navegador
+	ionic serve (forma para correr 8100)
+para correr mi proyecto en otro puerto (ej: 8101)
+	ejecutamos "npm run dev" y listo
+	
+ahora generamos la carpeta users a nivel de /src/app
+
+en la terminal de vs code
+ejecutamos los siguientes comandos para las paginas que ocupamos
+para el manejo de los usuarios:
+	ionic generate page usuarios/form
+	ionic generate page usuarios/home
+	ionic generate page usuarios/list
+
+posteriormente revisamos las rutas generadsa por los comandos anteriores
+en el archivo app-routing.module.ts y si no estan correctas las corriges
+	deben aparecer como:
+		{
+	    path: 'users/form',
+		loadChildren: () => import('./users/form/form.module').then(m => m.FormPageModule)
+		}
+		para las rutas que aparezcan y para el path: '' tambien
+		
+a partir de esto comenzamos a darle forma a las paginas
+home
+list y
+form
+
+
+	

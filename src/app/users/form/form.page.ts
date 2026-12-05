@@ -1,7 +1,8 @@
-import { Component, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { NavController } from '@ionic/angular/nav-controller';
 import { UsuariosService } from '../usuarios.service';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-form',
@@ -12,7 +13,9 @@ import { UsuariosService } from '../usuarios.service';
 export class FormPage {
   private readonly formBuilder = inject(FormBuilder);
   private readonly navController = inject(NavController);
-  private readonly usuariosService = inject(UsuariosService)
+  private readonly usuariosService = inject(UsuariosService);
+  private readonly route = inject(ActivatedRoute);
+  private readonly changeDetector = inject(ChangeDetectorRef);
 
   readonly formulario = this.formBuilder.nonNullable.group({
     nombre: ['', [Validators.required]],
@@ -22,10 +25,25 @@ export class FormPage {
     activo: [true]
   });
 
+  idUsuario: string | null = null;
+
   constructor() { }
 
   async ionViewWillEnter(): Promise<void> {
     this.formulario.reset();
+
+    this.idUsuario = this.route.snapshot.paramMap.get('id');
+    if (this.idUsuario == null) {
+      return;
+    }
+
+    try {
+      const usuario = await this.usuariosService.obtenerUsuario(this.idUsuario);
+      this.formulario.patchValue(usuario);
+      this.changeDetector.markForCheck();
+    } catch (error) {
+      console.log("Error al cargar usuario a modificar", error);
+    }
   }
 
   async guardar(): Promise<void> {
@@ -37,7 +55,11 @@ export class FormPage {
       return;
     }
     try {
-      await this.usuariosService.crearUsuario(datos);
+      if (this.idUsuario == null) {
+        await this.usuariosService.crearUsuario(datos);
+      } else {
+        await this.usuariosService.editarUsuario(this.idUsuario, datos);
+      }
     } catch (error) {
       console.log("Error al guardar usuario", error);
     }

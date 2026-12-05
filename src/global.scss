@@ -87,3 +87,57 @@
     --border-color: #8c8c8c;
     --border-radius: 8px;
 }
+
+.custom-alert {
+    .alert-head {
+        text-align: center;
+        padding-bottom: 8px;
+    }
+
+    .alert-message {
+        text-align: center;
+    }
+
+    /* Fuerza la misma línea y ajusta al ancho completo del alert */
+    .alert-button-group {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        justify-content: space-between;
+        width: 100%;
+        border-top: none !important;
+        padding: 8px 16px 16px;
+        gap: 10px;
+    }
+
+    /* Cada botón ocupa exactamente el 50% del espacio disponible */
+    button.alert-button {
+        flex: 1 1 0 !important;
+        width: 100%;
+        margin: 0 !important;
+        border-radius: 8px;
+        padding: 10px 8px;
+        font-weight: 600;
+        box-shadow: none !important;
+        text-align: center;
+
+        /* Centra el texto interno del botón de Ionic */
+        .alert-button-inner {
+            justify-content: center !important;
+        }
+    }
+}
+
+/* Botón Cancelar: borde y texto verde */
+button.alert-button.alert-btn-cancel {
+    border: 1.5px solid var(--ion-color-success, #2dd36f) !important;
+    color: var(--ion-color-success, #2dd36f) !important;
+    background-color: transparent !important;
+}
+
+/* Botón Eliminar: borde y texto rojo */
+button.alert-button.alert-btn-danger {
+    border: 1.5px solid var(--ion-color-danger, #eb445a) !important;
+    color: var(--ion-color-danger, #eb445a) !important;
+    background-color: transparent !important;
+}

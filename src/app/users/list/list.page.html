@@ -31,10 +31,11 @@
         <p>{{ usuario.fechaNacimiento }}</p>
         <p>{{ usuario.activo }}</p>
       </ion-label>
-      <ion-button slot="end" expand="block" fill="clear" shape="round">
+      <ion-button [routerLink]="['/users/form', usuario.id]" color="success" slot="end" expand="block" fill="clear"
+        shape="round">
         <ion-icon slot="start" name="pencil"></ion-icon>
       </ion-button>
-      <ion-button slot="end" expand="block" fill="clear" shape="round">
+      <ion-button (click)="delete(usuario)" color="danger" slot="end" expand="block" fill="clear" shape="round">
         <ion-icon slot="start" name="trash"></ion-icon>
       </ion-button>
     </ion-item>
